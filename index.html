@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Weekly Report Redirect</title>
+  <script>
+    const now = new Date();
+    const day = now.getUTCDay(); // 0=Sun, 1=Mon, ...
+
+    // Previous Sunday: if today is Sunday, use today; otherwise go back to last Sunday
+    const daysToSunday = day; // day=0 (Sun) means 0 days back, day=1 (Mon) means 1 day back, etc.
+    const sunday = new Date(now);
+    sunday.setUTCDate(now.getUTCDate() - daysToSunday);
+    sunday.setUTCHours(23, 59, 59, 0);
+
+    // Monday of that same week: 6 days before Sunday
+    const monday = new Date(sunday);
+    monday.setUTCDate(sunday.getUTCDate() - 6);
+    monday.setUTCHours(0, 0, 0, 0);
+
+    const fmt = d => d.toISOString().replace(/\.\d{3}Z$/, '.000Z');
+
+    const url = `https://metrics.joincandidhealth.com/d/bfe986qmo5m9sf/claim-submission-weekly-report?orgId=1&from=${fmt(monday)}&to=${fmt(sunday)}&timezone=utc&var-Organization=$__all&kiosk=true`;
+
+    window.location.replace(url);
+  </script>
+</head>
+<body>
+  <p>Redirecting to weekly report...</p>
+</body>
+</html>
